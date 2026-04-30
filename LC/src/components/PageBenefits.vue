@@ -1,5 +1,6 @@
 <template>
   <div class="page page-benefits">
+    <div class="bg-overlay"></div>
     <div class="page-content">
       <div class="header">
         <h2 class="title">荔枝功效</h2>
@@ -32,12 +33,27 @@ const benefits = [
 <style scoped>
 .page-benefits {
   background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/lichibg3.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: #2e7d32;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .decoration {
@@ -50,14 +66,22 @@ const benefits = [
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  padding: 1.5rem;
+  gap: 0.75rem;
+  padding: 1rem;
+  flex-shrink: 0;
+}
+
+@media screen and (max-height: 600px) {
+  .benefits-grid {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
 }
 
 .benefit-card {
   background: rgba(255, 255, 255, 0.8);
-  border-radius: 1rem;
-  padding: 1rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
   transition: transform 0.3s ease;
@@ -68,29 +92,44 @@ const benefits = [
 }
 
 .icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+@media screen and (max-height: 600px) {
+  .icon {
+    font-size: 1.25rem;
+  }
 }
 
 .benefit-card h3 {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   color: #2e7d32;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .benefit-card p {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: #666;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .content {
-  padding: 0 1.5rem;
+  padding: 0.75rem 1rem;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .content p {
-  line-height: 1.8;
+  line-height: 1.6;
   color: #444;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+@media screen and (max-height: 600px) {
+  .content p {
+    font-size: 0.8125rem;
+  }
 }
 </style>

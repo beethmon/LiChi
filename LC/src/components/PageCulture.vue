@@ -1,12 +1,13 @@
 <template>
   <div class="page page-culture">
+    <div class="bg-overlay"></div>
     <div class="page-content">
       <div class="header">
         <h2 class="title">荔枝文化</h2>
         <div class="decoration"></div>
       </div>
       <div class="image-wrapper">
-        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Chinese%20painting%20style%20lychee%20tree%20with%20ancient%20Chinese%20architecture%20background&image_size=portrait_4_3" alt="荔枝文化" />
+        <img src="../assets/lichi.png" alt="荔枝文化" />
       </div>
       <div class="content">
         <div class="section">
@@ -32,12 +33,27 @@
 <style scoped>
 .page-culture {
   background: linear-gradient(180deg, #fff8e1 0%, #ffecb3 50%, #ffe082 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/lichibg2.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  pointer-events: none;
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: #e65100;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .decoration {
@@ -48,39 +64,71 @@
 }
 
 .image-wrapper {
-  margin: 2rem 0;
-  border-radius: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.75rem;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(230, 81, 0, 0.2);
+  flex-shrink: 0;
+}
+
+@media screen and (max-height: 600px) {
+  .image-wrapper {
+    margin: 0.5rem 0;
+  }
 }
 
 .image-wrapper img {
   width: 100%;
-  height: 180px;
+  height: 140px;
   object-fit: cover;
 }
 
+@media screen and (max-height: 600px) {
+  .image-wrapper img {
+    height: 100px;
+  }
+}
+
 .content {
-  padding: 0 1.5rem;
+  padding: 0 1rem;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .section {
-  margin-bottom: 2rem;
-  padding: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
   background: rgba(255, 255, 255, 0.6);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border-left: 4px solid #e65100;
 }
 
+@media screen and (max-height: 600px) {
+  .section {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
 .section h3 {
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: #e65100;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .section p {
-  line-height: 1.7;
+  line-height: 1.6;
   color: #555;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+}
+
+@media screen and (max-height: 600px) {
+  .section h3 {
+    font-size: 0.9375rem;
+    margin-bottom: 0.25rem;
+  }
+  .section p {
+    font-size: 0.8125rem;
+  }
 }
 </style>

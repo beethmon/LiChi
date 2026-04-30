@@ -36,9 +36,9 @@ const medicinalItems = [
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: #e65100;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .decoration {
@@ -49,7 +49,15 @@ const medicinalItems = [
 }
 
 .medicinal-list {
-  padding: 1.5rem;
+  padding: 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+@media screen and (max-height: 600px) {
+  .medicinal-list {
+    padding: 0.5rem;
+  }
 }
 
 .medicinal-item {
@@ -57,49 +65,80 @@ const medicinalItems = [
   align-items: flex-start;
   background: rgba(255, 255, 255, 0.7);
   border-radius: 0.75rem;
-  padding: 1rem;
-  margin-bottom: 1rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
   box-shadow: 0 4px 12px rgba(230, 81, 0, 0.15);
 }
 
+@media screen and (max-height: 600px) {
+  .medicinal-item {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
 .number {
-  width: 2rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   background: linear-gradient(135deg, #e65100, #ef6c00);
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: bold;
   flex-shrink: 0;
-  margin-right: 1rem;
+  margin-right: 0.75rem;
+}
+
+@media screen and (max-height: 600px) {
+  .number {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.625rem;
+    margin-right: 0.5rem;
+  }
 }
 
 .info h3 {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   color: #e65100;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .info p {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: #555;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+@media screen and (max-height: 600px) {
+  .info h3 {
+    font-size: 0.875rem;
+  }
+  .info p {
+    font-size: 0.75rem;
+  }
 }
 
 .warning {
-  padding: 0 1.5rem;
-  margin-top: 1rem;
+  padding: 0 1rem;
+  flex-shrink: 0;
+}
+
+@media screen and (max-height: 600px) {
+  .warning {
+    padding: 0 0.5rem;
+  }
 }
 
 .warning p {
   background: rgba(255, 255, 255, 0.8);
-  padding: 1rem;
+  padding: 0.75rem;
   border-radius: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: #e65100;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 </style>

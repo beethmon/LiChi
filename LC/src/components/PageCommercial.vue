@@ -5,27 +5,36 @@
         <h2 class="title">商用价值</h2>
         <div class="decoration"></div>
       </div>
-      <div class="commercial-cards">
-        <div class="card" v-for="(card, index) in commercialCards" :key="index">
-          <div class="card-icon">{{ card.icon }}</div>
-          <h3>{{ card.title }}</h3>
-          <ul>
-            <li v-for="(item, i) in card.items" :key="i">{{ item }}</li>
-          </ul>
+      
+      <div class="content-area">
+        <div class="commercial-cards">
+          <div class="card" v-for="(card, index) in commercialCards" :key="index">
+            <div class="card-header">
+              <span class="card-icon">{{ card.icon }}</span>
+              <h3>{{ card.title }}</h3>
+            </div>
+            <div class="card-items">
+              <span v-for="(item, i) in card.items" :key="i" class="item-tag">{{ item }}</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="stats">
-        <div class="stat-item">
-          <div class="stat-value">200+</div>
-          <div class="stat-label">亿年产值</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">50+</div>
-          <div class="stat-label">出口国家</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">1000+</div>
-          <div class="stat-label">种植基地</div>
+        
+        <div class="stats-section">
+          <h3 class="stats-title">📊 产业数据</h3>
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-value">200+</div>
+              <div class="stat-label">亿年产值</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">50+</div>
+              <div class="stat-label">出口国家</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">1000+</div>
+              <div class="stat-label">种植基地</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -58,9 +67,9 @@ const commercialCards = [
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: #1565c0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .decoration {
@@ -70,70 +79,143 @@ const commercialCards = [
   margin: 0 auto;
 }
 
+.content-area {
+  width: 100%;
+  padding: 0 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .commercial-cards {
-  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .card-icon {
-  font-size: 2rem;
-  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
 }
 
-.card h3 {
+.card-header h3 {
   font-size: 1rem;
   color: #1565c0;
-  margin-bottom: 0.75rem;
-}
-
-.card ul {
-  list-style: none;
-  padding: 0;
+  font-weight: 600;
   margin: 0;
 }
 
-.card li {
-  font-size: 0.8125rem;
-  color: #666;
-  padding: 0.375rem 0;
-  border-bottom: 1px solid #eee;
+.card-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.card li:last-child {
-  border-bottom: none;
+.item-tag {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  color: #1565c0;
+  padding: 0.375rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+}
+
+.stats-section {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.1);
+}
+
+.stats-title {
+  font-size: 0.9375rem;
+  color: #1565c0;
+  margin: 0 0 0.75rem 0;
+  text-align: center;
 }
 
 .stats {
   display: flex;
   justify-content: space-around;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.6);
-  margin: 0 1.5rem;
-  border-radius: 1rem;
 }
 
 .stat-item {
   text-align: center;
+  flex: 1;
 }
 
 .stat-value {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: bold;
   color: #1565c0;
+  margin-bottom: 0.25rem;
 }
 
 .stat-label {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   color: #666;
-  margin-top: 0.25rem;
+}
+
+@media screen and (max-height: 568px) {
+  .content-area {
+    padding: 0 0.5rem;
+  }
+  
+  .commercial-cards {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .card {
+    padding: 0.625rem;
+  }
+  
+  .card-header {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .card-icon {
+    font-size: 1.25rem;
+  }
+  
+  .card-header h3 {
+    font-size: 0.9375rem;
+  }
+  
+  .item-tag {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+  }
+  
+  .stats-section {
+    padding: 0.625rem;
+  }
+  
+  .stats-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-value {
+    font-size: 1.125rem;
+  }
+  
+  .stat-label {
+    font-size: 0.625rem;
+  }
 }
 </style>

@@ -1,5 +1,6 @@
 <template>
   <div class="page page-intro">
+    <div class="bg-overlay"></div>
     <div class="page-content">
       <div class="header">
         <h1 class="title">荔枝</h1>
@@ -7,7 +8,7 @@
       </div>
       <div class="image-wrapper">
         <div class="image-container">
-          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20red%20lychee%20fruit%20with%20green%20leaves%20watercolor%20style%20beautiful&image_size=portrait_4_3" alt="荔枝" />
+          <img src="../assets/lichi.png" alt="荔枝" />
         </div>
       </div>
       <div class="content">
@@ -28,33 +29,56 @@
 <style scoped>
 .page-intro {
   background: linear-gradient(180deg, #fff5f5 0%, #ffe4e4 50%, #ffd6d6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/lichibg1.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  pointer-events: none;
 }
 
 .title {
-  font-size: 2.5rem;
+  font-size: 2rem;
   color: #d32f2f;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   text-shadow: 2px 2px 4px rgba(211, 47, 47, 0.2);
 }
 
 .subtitle {
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #9e9e9e;
   font-style: italic;
 }
 
 .image-wrapper {
-  margin: 2rem 0;
+  margin: 1rem 0;
+  flex-shrink: 0;
 }
 
 .image-container {
-  width: 200px;
-  height: 200px;
+  width: 150px;
+  height: 150px;
   margin: 0 auto;
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(211, 47, 47, 0.3);
   animation: float 3s ease-in-out infinite;
+}
+
+@media screen and (max-height: 600px) {
+  .image-container {
+    width: 120px;
+    height: 120px;
+  }
 }
 
 .image-container img {
@@ -70,18 +94,28 @@
 
 .content {
   text-align: left;
-  padding: 0 1.5rem;
-  line-height: 1.8;
+  padding: 0 1rem;
+  line-height: 1.6;
   color: #555;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .content p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+@media screen and (max-height: 600px) {
+  .content p {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 2rem;
+  bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -89,6 +123,13 @@
   align-items: center;
   color: #d32f2f;
   animation: bounce 2s infinite;
+  flex-shrink: 0;
+}
+
+@media screen and (max-height: 600px) {
+  .scroll-hint {
+    bottom: 1rem;
+  }
 }
 
 .scroll-hint span {
